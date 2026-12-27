@@ -1,63 +1,63 @@
 Regression suite
 
-Izdvojio sam 15 testova koji se ponavljaju nakon svake promjene u aplikaciji nopCommerce. Izabrani su kritični tokovi (korisnički račun, kupovina, novac) i dijelovi gdje se lahko nešto pokvari.
+I selected 15 tests that are repeated after every change in the nopCommerce application. They cover critical flows (user account, purchase, money) and the parts where something can easily break.
 
-RT-01 - Registracija s ispravnim podacima 
+RT-01 - Registration with valid data
 
-Da bi se kupovina mogla izvršiti putem stranice, korisnik se mora registrovati sa validnim podacima. Ako se ne može registrovati, ne može ništa kupiti, a to je glavna funkcija shopa.
+To make a purchase through the site, the user must register with valid data. If the user cannot register, they cannot buy anything, and that is the main function of the shop.
 
-RT-02 - Registracija s praznim obaveznim poljima (Negativan test)
+RT-02 - Registration with empty required fields (Negative test)
 
-Shop mora imati dovoljno informacija o korisniku. Bez ove provjere nastaju računi s nepotpunim podacima, a korisnik može vidjeti grešku ili se ne bi mogao registrovati.
+The shop must have enough information about the user. Without this check, accounts with incomplete data would be created, and the user could see an error or would not be able to register.
 
-RT-03 - Login s ispravnim podacima
+RT-03 - Login with valid data
 
-Korisnik želi pristupiti vlastitom profilu. Ako login ne radi, korisnik ne može do narudžbi, profila ni checkouta.
+The user wants to access their own profile. If login does not work, the user cannot reach orders, the profile or checkout.
 
-RT-04 - Login s pogrešnom lozinkom (Negativan test)
+RT-04 - Login with a wrong password (Negative test)
 
-Pogrešni podaci ne smiju dozvoliti pristup profilu, pogotovo admin dijelu. Time se sprječava zloupotreba i neovlašten pristup tuđim podacima.
+Wrong credentials must not give access to the profile, especially to the admin area. This prevents misuse and unauthorized access to other people's data.
 
-RT-05 - Pretraga postojećeg proizvoda 
+RT-05 - Search for an existing product
 
-Ako proizvod postoji, treba ga ponuditi, a ako ne postoji, treba ispisati da ne postoji. Ako pretraga ne radi, kupac ne može pronaći proizvod, a time ni kupiti.
+If the product exists, it should be offered, and if it does not exist, a message that it does not exist should be shown. If search does not work, the customer cannot find the product, and therefore cannot buy it.
 
-RT-06 - Dodavanje proizvoda u korpu
+RT-06 - Adding a product to the cart
 
-Osnovni korak kupovine. Ako ne radi, niko ne može naručiti, pa je to direktan gubitak prodaje.
+The basic step of a purchase. If it does not work, nobody can place an order, so it is a direct loss of sales.
 
-RT-07 - Odjava (logout) i korpa nakon ponovne prijave
+RT-07 - Logout and cart after logging in again
 
-Nakon ponovne prijave proizvodi u korpi moraju ostati sačuvani. Gubitak korpe znači izgubljenu prodaju.
+After logging in again, the products in the cart must still be saved. Losing the cart means lost sales.
 
-RT-08 - Promjena količine u korpi (provjera ukupne cijene) 
+RT-08 - Changing the quantity in the cart (checking the total price)
 
-Ako se poveća količina proizvoda, mora se povećati i cijena kompletnog računa. Pogrešna ukupna cijena znači da kupac plati više ili manje.
+If the quantity of a product increases, the total price of the whole order must increase too. A wrong total price means the customer pays more or less than they should.
 
-RT-09 - Neispravna količina (decimalan broj) u korpi (Negativan)
+RT-09 - Invalid quantity (decimal number) in the cart (Negative)
 
-Nije moguće prodati pola telefona, pa količina s decimalnim brojem ne smije biti dozvoljena. Ako aplikacija prihvati takvu količinu, narudžba će imati nemoguću količinu.
+It is not possible to sell half a phone, so a quantity with a decimal number must not be allowed. If the application accepts such a quantity, the order will have an impossible quantity.
 
-RT-10 - Uklanjanje proizvoda iz korpe 
+RT-10 - Removing a product from the cart
 
-Ako se kupac predomisli i ukloni proizvod, ukupna cijena se mora smanjiti.
+If the customer changes their mind and removes a product, the total price must decrease.
 
-RT-11 - Registracija s već postojećim emailom (Negativan)
+RT-11 - Registration with an already existing email (Negative)
 
-Ako se korisnik pokuša registrovati emailom koji već ima račun, aplikacija to mora odbiti. Time se sprječavaju duplirani računi i preuzimanje tuđeg naloga.
+If a user tries to register with an email that already has an account, the application must reject it. This prevents duplicate accounts and taking over someone else's account.
 
-RT-12 - Checkout s ispravnim podacima 
+RT-12 - Checkout with valid data
 
-Da bi se kupovina obradila (naručila, odobrila, platila, poslala), bitne su validne informacije kupca. Ako ne radi, nema nijedne narudžbe.
+For the purchase to be processed (ordered, approved, paid, shipped), valid customer information is essential. If it does not work, there are no orders at all.
 
-RT-13 - Checkout s praznim poljima (Negativan)
+RT-13 - Checkout with empty fields (Negative)
 
-Ako kupac ne unese adresu, ne znamo gdje šaljemo artikle.
+If the customer does not enter an address, we do not know where to ship the items.
 
-RT-14 - Admin: promjena cijene, vidljivost u shopu 
+RT-14 - Admin: price change, visibility in the shop
 
-Kupac mora vidjeti istu cijenu koju je admin postavio, inače plaća pogrešan iznos.
+The customer must see the same price that the admin set, otherwise they pay the wrong amount.
 
-RT-15 - Narudžba se vidi u administraciji
+RT-15 - The order is visible in the administration
 
-Da bi se narudžba mogla odobriti i ispratiti, mora biti vidljiva u administraciji. Ako se ne vidi, ne može se obraditi ni poslati.
+For an order to be approved and tracked, it must be visible in the administration. If it is not visible, it cannot be processed or shipped.

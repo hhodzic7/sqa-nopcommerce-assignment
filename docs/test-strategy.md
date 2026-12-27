@@ -2,32 +2,32 @@
 
 ## 1. Scope
 
-Testiram funkcionalnosti web shopa nopCommerce: registraciju, login, pretragu, korpu, odjavu, checkout i admin dio (cijene i narudžbe). Van opsega su performanse i sigurnost, jer zadatak traži samo funkcionalno testiranje.
+I am testing the functionality of the nopCommerce web shop: registration, login, search, shopping cart, logout, checkout and the admin area (prices and orders). Performance and security are out of scope, because the assignment requires functional testing only.
 
 ## 2. Test levels and tools
 
-Ručno testiranje: manualni test case-ovi napisani u Markdownu.
+Manual testing: manual test cases written in Markdown.
 
-E2E (kroz browser): Playwright + TypeScript, koristim ga za kritične korisničke tokove.
+E2E (through the browser): Playwright + TypeScript, used for critical user flows.
 
-API: Playwright, koristim ga za brzu provjeru logike bez UI-ja.
+API: Playwright, used for a quick check of the logic without the UI.
 
-Unit: unit testovi se pišu u repozitoriju mog ranijeg projekta (poveznica je u README-u), jer se pišu nad kodom koji poznajem.
+Unit: unit tests are for later task (task 4). It will be written in the repository of my earlier project (the link is in the README), because they are written for code that I know well.
 
 ## 3. Test data and environment
 
-Testiram lokalni nopCommerce u Dockeru (PostgreSQL) na adresi http://localhost. Koristim admin račun, sample podatke i testne korisničke račune. Stanje resetujem komandom down -v i novom instalacijom, da testovi ne zavise od ostataka prethodnih.
+I test a local nopCommerce instance in Docker (PostgreSQL) at http://localhost. I use an admin account, sample data and test user accounts. I reset the state with the command down -v and a new installation, so that tests do not depend on leftovers from previous ones.
 
 ## 4. Entry/exit criteria
 
-Entry: shop radi, admin pristup postoji, testni računi su napravljeni, svi alati su instalirani.
+Entry: the shop is running, admin access exists, test accounts are created and all tools are installed.
 
-Exit: svih 15 testova je izvršeno, rezultati su zapisani, pronađeni bugovi su prijavljeni, a automatizirani testovi prolaze lokalno.
+Exit: all 15 tests are executed, the results are recorded, the bugs found are reported and the automated tests pass locally.
 
 ## 5. Risks
 
-Aplikacija u Dockeru se zna sama ugasiti, pa se testovi mogu rušiti zbog okruženja, a ne zbog bugova. Mjera: prije testiranja pokrećem docker start.
+The application in Docker sometimes shuts down by itself, so tests may fail because of the environment and not because of bugs. Mitigation: I run docker start before testing.
 
-Reset baze briše podatke, pa treba držati testne podatke ponovljivima.
+Resetting the database deletes data, so the test data must be kept repeatable.
 
-Testni podaci mogu zavisiti jedni od drugih, pa testove treba pisati nezavisno.
+Test data can depend on each other, so the tests must be written independently.
